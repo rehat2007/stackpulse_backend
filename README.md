@@ -1,10 +1,10 @@
-# StackPulse — Backend
+# StackPulse ÃƒÂ¢Ã¢â€šÂ¬Ã¢â‚¬Â Backend
 
 Express 5 + TypeScript + MongoDB (Mongoose) + Stripe + BullMQ/Redis.
 
 This is the **backend repository** of StackPulse, an uptime and response-time monitoring SaaS. The web app lives in the companion repository:
 
-- **Frontend:** [`stackpulse-frontend`](https://github.com/rehat2007/stackpulse-frontend)
+- **Frontend:** [`stackpulse_frontend`](https://github.com/rehat2007/stackpulse_frontend)
 - **Full build blueprint:** [`docs/PROJECT_BLUEPRINT.md`](docs/PROJECT_BLUEPRINT.md)
 
 ## Run
@@ -16,7 +16,7 @@ copy .env.example .env
 npm run dev
 ```
 
-API: <http://localhost:4000> · health: <http://localhost:4000/health>
+API: <http://localhost:4000> Ãƒâ€šÃ‚Â· health: <http://localhost:4000/health>
 
 The API boots even when MongoDB is unavailable and reports `"status": "degraded"`. That lets you start the frontend immediately; database-backed routes return `503 DB_UNAVAILABLE` until `MONGODB_URI` is reachable.
 
@@ -90,7 +90,7 @@ Set `REDIS_URL=redis://127.0.0.1:6379`. The worker scans every 15 seconds and us
 | `POST` | `/api/v1/billing/portal` | Stripe Customer Portal URL |
 | `POST` | `/api/v1/billing/webhook` | Stripe webhook (raw body) |
 
-All protected routes read the workspace from the session — never from the request body.
+All protected routes read the workspace from the session ÃƒÂ¢Ã¢â€šÂ¬Ã¢â‚¬Â never from the request body.
 
 ## Stripe
 
@@ -148,7 +148,7 @@ This repository is intentionally separate from the web app so the API and worker
 - Remote: `https://github.com/rehat2007/stackpulse_backend.git`
 - CI: `.github/workflows/ci.yml`
 - Shared build blueprint: `docs/PROJECT_BLUEPRINT.md`
-- Keep the plan/entitlement config in sync with `stackpulse-frontend/src/lib/plans.ts`.
+- Keep the plan/entitlement config in sync with `stackpulse_frontend/src/lib/plans.ts`.
 
 ### Push
 
