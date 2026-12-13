@@ -61,7 +61,15 @@ const workspaceSchema = new Schema(
     subscriptionStatus: { type: String, default: null },
     currentPeriodEnd: { type: Date, default: null },
     cancelAtPeriodEnd: { type: Boolean, default: false },
-    isDemo: { type: Boolean, default: false }
+    isDemo: { type: Boolean, default: false },
+    notificationSettings: {
+      down: { type: Boolean, default: true },
+      recovery: { type: Boolean, default: true },
+      ssl: { type: Boolean, default: true },
+      degraded: { type: Boolean, default: true },
+      weeklyDigest: { type: Boolean, default: false },
+      billing: { type: Boolean, default: true }
+    }
   },
   { timestamps: true }
 );
@@ -424,6 +432,72 @@ subscriberSchema.index({ statusPageId: 1, email: 1 }, { unique: true });
 
 export type SubscriberAttributes = InferSchemaType<typeof subscriberSchema>;
 export const Subscriber = model("Subscriber", subscriberSchema);
+
+/* ------------------------------- Invite ----------------------------- */
+
+const inviteSchema = new Schema(
+  {
+    workspaceId: {
+      type: Schema.Types.ObjectId,
+      ref: "Workspace",
+      required: true,
+      index: true
+    },
+    email: { type: String, required: true, lowercase: true, trim: true },
+    role: {
+      type: String,
+      enum: ["admin", "engineer", "viewer"],
+      default: "engineer"
+    },
+    tokenHash: { type: String, required: true, unique: true, index: true },
+    invitedBy: { type: Schema.Types.ObjectId, ref: "User", required: true },
+    expiresAt: { type: Date, required: true },
+    status: {
+      type: String,
+      enum: ["pending", "accepted", "revoked", "expired"],
+      default: "pending",
+      index: true
+    },
+    acceptedBy: { type: Schema.Types.ObjectId, ref: "User", default: null },
+    lastSentAt: { type: Date, default: Date.now }
+  },
+  { timestamps: true }
+);
+
+inviteSchema.index({ workspaceId: 1, email: 1, status: 1 });
+
+export type InviteAttributes = InferSchemaType<typeof inviteSchema>;
+export const Invite = model("Invite", inviteSchema);
+
+/* ------------------------------ API keys ---------------------------- */
+
+const apiKeySchema = new Schema(
+  {
+    workspaceId: {
+      type: Schema.Types.ObjectId,
+      ref: "Workspace",
+      required: true,
+      index: true
+    },
+    name: { type: String, required: true, trim: true, maxlength: 60 },
+    prefix: { type: String, required: true },
+    keyHash: { type: String, required: true, unique: true, index: true },
+    scopes: {
+      type: [String],
+      enum: ["read", "write"],
+      default: ["read"]
+    },
+    createdBy: { type: Schema.Types.ObjectId, ref: "User", default: null },
+    lastUsedAt: { type: Date, default: null },
+    revokedAt: { type: Date, default: null }
+  },
+  { timestamps: true }
+);
+
+apiKeySchema.index({ workspaceId: 1, revokedAt: 1 });
+
+export type ApiKeyAttributes = InferSchemaType<typeof apiKeySchema>;
+export const ApiKey = model("ApiKey", apiKeySchema);
 
 /* ------------------------------ Stripe ------------------------------ */
 

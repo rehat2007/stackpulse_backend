@@ -1,7 +1,10 @@
 import { Router } from "express";
 import { rateLimit } from "express-rate-limit";
+import { apiKeyRouter } from "./api-key.routes.js";
 import { authRouter } from "./auth.routes.js";
 import { billingRouter } from "./billing.routes.js";
+import { teamRouter } from "./team.routes.js";
+import { settingsRouter } from "./settings.routes.js";
 import { incidentRouter } from "./incident.routes.js";
 import { monitorRouter } from "./monitor.routes.js";
 import { notificationRouter } from "./notification.routes.js";
@@ -32,3 +35,6 @@ apiRouter.use("/stats", statsRouter);
 apiRouter.use("/notifications", notificationRouter);
 apiRouter.use("/status-pages", statusRouter);
 apiRouter.use("/billing", billingRouter);
+apiRouter.use("/team", teamRouter);
+apiRouter.use("/api-keys", apiKeyRouter);
+apiRouter.use("/settings", settingsRouter);
