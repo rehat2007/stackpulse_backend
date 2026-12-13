@@ -103,39 +103,41 @@ export async function applySuccess(
     }
 
     const resolvedAt = new Date();
-    const incident = await Incident.findOneAndUpdate(
-      { monitorId: monitor._id, status: "ongoing" },
-      {
-        $set: {
-          status: "resolved",
-          resolvedAt,
-          durationMin: Math.max(
-            1,
-            Math.round(
-              (resolvedAt.getTime() -
-                new Date(
-                  (
-                    await Incident.findOne({
-                      monitorId: monitor._id,
-                      status: "ongoing"
-                    }).lean()
-                  )?.startedAt ?? resolvedAt
-                ).getTime()) /
-                60_000
-            )
+    const ongoing = await Incident.findOne({
+      monitorId: monitor._id,
+      status: "ongoing"
+    });
+    const durationMin = ongoing
+      ? Math.max(
+          1,
+          Math.round(
+            (resolvedAt.getTime() - new Date(ongoing.startedAt).getTime()) /
+              60_000
           )
-        },
-        $push: {
-          updates: {
-            at: resolvedAt,
-            text: "Three consecutive checks passed in every region. Incident resolved.",
-            authorName: "StackPulse",
-            type: "auto"
-          }
-        }
-      },
-      { new: true }
-    );
+        )
+      : null;
+
+    const incident = ongoing
+      ? await Incident.findByIdAndUpdate(
+          ongoing._id,
+          {
+            $set: {
+              status: "resolved",
+              resolvedAt,
+              durationMin
+            },
+            $push: {
+              updates: {
+                at: resolvedAt,
+                text: "Three consecutive checks passed in every region. Incident resolved.",
+                authorName: "StackPulse",
+                type: "auto"
+              }
+            }
+          },
+          { new: true }
+        )
+      : null;
 
     monitor.status = "up";
 

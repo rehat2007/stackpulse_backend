@@ -45,8 +45,7 @@ export async function probeUrl(
       body: monitor.method === "POST" ? (monitor.body ?? undefined) : undefined,
       signal: controller.signal,
       headersTimeout: monitor.timeoutMs,
-      bodyTimeout: monitor.timeoutMs,
-      maxRedirections: 5
+      bodyTimeout: monitor.timeoutMs
     });
 
     // Drain the body so the connection can be reused.

@@ -170,7 +170,9 @@ authRouter.get("/me", requireAuth, async (req, res) => {
   const [user, workspace, membership, monitorCount, openIncidents] =
     await Promise.all([
       User.findById(auth.userId).select("-passwordHash").lean(),
-      Workspace.findById(auth.workspaceId).lean(),
+      Workspace.findById(auth.workspaceId)
+        .select("-stripeCustomerId -stripeSubscriptionId")
+        .lean(),
       Membership.findOne({
         userId: auth.userId,
         workspaceId: auth.workspaceId

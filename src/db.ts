@@ -24,7 +24,9 @@ export async function connectDB() {
     logger.info("MongoDB connected");
   } catch (error) {
     logger.warn(
-      { error },
+      {
+        message: error instanceof Error ? error.message : String(error)
+      },
       "MongoDB unavailable — API starting in degraded mode. Set MONGODB_URI to an Atlas connection string and restart."
     );
   }
