@@ -1,0 +1,1213 @@
+
+> stackpulse-backend@0.1.0 dev
+> tsx watch src/index.ts
+
+[06:27:45] [32mINFO[39m: [36mMongoDB connected[39m
+[06:27:45] [32mINFO[39m: [36mStackPulse API listening on http://localhost:4000 (development)[39m
+[06:28:46] [32mINFO[39m: [36mrequest completed[39m
+    [35mreq[39m: {
+      "id": 2,
+      "method": "GET",
+      "url": "/api/v1/auth/me",
+      "query": {},
+      "params": {},
+      "headers": {
+        "host": "localhost:4000",
+        "connection": "keep-alive",
+        "accept": "*/*",
+        "accept-language": "*",
+        "sec-fetch-mode": "cors",
+        "user-agent": "node",
+        "pragma": "no-cache",
+        "cache-control": "no-cache",
+        "accept-encoding": "gzip, deflate"
+      },
+      "remoteAddress": "::1",
+      "remotePort": 63266
+    }
+    [35mres[39m: {
+      "statusCode": 401,
+      "headers": {
+        "content-security-policy": "default-src 'self';base-uri 'self';font-src 'self' https: data:;form-action 'self';frame-ancestors 'self';img-src 'self' data:;object-src 'none';script-src 'self';script-src-attr 'none';style-src 'self' https: 'unsafe-inline';upgrade-insecure-requests",
+        "cross-origin-opener-policy": "same-origin",
+        "cross-origin-resource-policy": "same-origin",
+        "origin-agent-cluster": "?1",
+        "referrer-policy": "no-referrer",
+        "strict-transport-security": "max-age=31536000; includeSubDomains",
+        "x-content-type-options": "nosniff",
+        "x-dns-prefetch-control": "off",
+        "x-download-options": "noopen",
+        "x-frame-options": "SAMEORIGIN",
+        "x-permitted-cross-domain-policies": "none",
+        "x-xss-protection": "0",
+        "access-control-allow-origin": "http://localhost:3000",
+        "vary": "Origin",
+        "access-control-allow-credentials": "true",
+        "ratelimit-policy": "30;w=900",
+        "ratelimit": "limit=30, remaining=29, reset=900",
+        "content-type": "application/json; charset=utf-8",
+        "content-length": "65",
+        "etag": "W/\"41-kiYzjjwmpH/q2ZNj0Ogo46Y/8Fw\""
+      }
+    }
+    [35mresponseTime[39m: 9
+[06:28:46] [32mINFO[39m: [36mrequest completed[39m
+    [35mreq[39m: {
+      "id": 3,
+      "method": "GET",
+      "url": "/api/v1/stats",
+      "query": {},
+      "params": {},
+      "headers": {
+        "host": "localhost:4000",
+        "connection": "keep-alive",
+        "accept": "*/*",
+        "accept-language": "*",
+        "sec-fetch-mode": "cors",
+        "user-agent": "node",
+        "pragma": "no-cache",
+        "cache-control": "no-cache",
+        "accept-encoding": "gzip, deflate"
+      },
+      "remoteAddress": "::1",
+      "remotePort": 63267
+    }
+    [35mres[39m: {
+      "statusCode": 401,
+      "headers": {
+        "content-security-policy": "default-src 'self';base-uri 'self';font-src 'self' https: data:;form-action 'self';frame-ancestors 'self';img-src 'self' data:;object-src 'none';script-src 'self';script-src-attr 'none';style-src 'self' https: 'unsafe-inline';upgrade-insecure-requests",
+        "cross-origin-opener-policy": "same-origin",
+        "cross-origin-resource-policy": "same-origin",
+        "origin-agent-cluster": "?1",
+        "referrer-policy": "no-referrer",
+        "strict-transport-security": "max-age=31536000; includeSubDomains",
+        "x-content-type-options": "nosniff",
+        "x-dns-prefetch-control": "off",
+        "x-download-options": "noopen",
+        "x-frame-options": "SAMEORIGIN",
+        "x-permitted-cross-domain-policies": "none",
+        "x-xss-protection": "0",
+        "access-control-allow-origin": "http://localhost:3000",
+        "vary": "Origin",
+        "access-control-allow-credentials": "true",
+        "ratelimit-policy": "300;w=60",
+        "ratelimit": "limit=300, remaining=298, reset=60",
+        "content-type": "application/json; charset=utf-8",
+        "content-length": "65",
+        "etag": "W/\"41-kiYzjjwmpH/q2ZNj0Ogo46Y/8Fw\""
+      }
+    }
+    [35mresponseTime[39m: 1
+[06:28:46] [32mINFO[39m: [36mrequest completed[39m
+    [35mreq[39m: {
+      "id": 4,
+      "method": "GET",
+      "url": "/api/v1/monitors",
+      "query": {},
+      "params": {},
+      "headers": {
+        "host": "localhost:4000",
+        "connection": "keep-alive",
+        "accept": "*/*",
+        "accept-language": "*",
+        "sec-fetch-mode": "cors",
+        "user-agent": "node",
+        "pragma": "no-cache",
+        "cache-control": "no-cache",
+        "accept-encoding": "gzip, deflate"
+      },
+      "remoteAddress": "::1",
+      "remotePort": 63268
+    }
+    [35mres[39m: {
+      "statusCode": 401,
+      "headers": {
+        "content-security-policy": "default-src 'self';base-uri 'self';font-src 'self' https: data:;form-action 'self';frame-ancestors 'self';img-src 'self' data:;object-src 'none';script-src 'self';script-src-attr 'none';style-src 'self' https: 'unsafe-inline';upgrade-insecure-requests",
+        "cross-origin-opener-policy": "same-origin",
+        "cross-origin-resource-policy": "same-origin",
+        "origin-agent-cluster": "?1",
+        "referrer-policy": "no-referrer",
+        "strict-transport-security": "max-age=31536000; includeSubDomains",
+        "x-content-type-options": "nosniff",
+        "x-dns-prefetch-control": "off",
+        "x-download-options": "noopen",
+        "x-frame-options": "SAMEORIGIN",
+        "x-permitted-cross-domain-policies": "none",
+        "x-xss-protection": "0",
+        "access-control-allow-origin": "http://localhost:3000",
+        "vary": "Origin",
+        "access-control-allow-credentials": "true",
+        "ratelimit-policy": "300;w=60",
+        "ratelimit": "limit=300, remaining=297, reset=60",
+        "content-type": "application/json; charset=utf-8",
+        "content-length": "65",
+        "etag": "W/\"41-kiYzjjwmpH/q2ZNj0Ogo46Y/8Fw\""
+      }
+    }
+    [35mresponseTime[39m: 1
+[06:28:46] [32mINFO[39m: [36mrequest completed[39m
+    [35mreq[39m: {
+      "id": 5,
+      "method": "GET",
+      "url": "/api/v1/incidents?window=30",
+      "query": {
+        "window": "30"
+      },
+      "params": {},
+      "headers": {
+        "host": "localhost:4000",
+        "connection": "keep-alive",
+        "accept": "*/*",
+        "accept-language": "*",
+        "sec-fetch-mode": "cors",
+        "user-agent": "node",
+        "pragma": "no-cache",
+        "cache-control": "no-cache",
+        "accept-encoding": "gzip, deflate"
+      },
+      "remoteAddress": "::1",
+      "remotePort": 63269
+    }
+    [35mres[39m: {
+      "statusCode": 401,
+      "headers": {
+        "content-security-policy": "default-src 'self';base-uri 'self';font-src 'self' https: data:;form-action 'self';frame-ancestors 'self';img-src 'self' data:;object-src 'none';script-src 'self';script-src-attr 'none';style-src 'self' https: 'unsafe-inline';upgrade-insecure-requests",
+        "cross-origin-opener-policy": "same-origin",
+        "cross-origin-resource-policy": "same-origin",
+        "origin-agent-cluster": "?1",
+        "referrer-policy": "no-referrer",
+        "strict-transport-security": "max-age=31536000; includeSubDomains",
+        "x-content-type-options": "nosniff",
+        "x-dns-prefetch-control": "off",
+        "x-download-options": "noopen",
+        "x-frame-options": "SAMEORIGIN",
+        "x-permitted-cross-domain-policies": "none",
+        "x-xss-protection": "0",
+        "access-control-allow-origin": "http://localhost:3000",
+        "vary": "Origin",
+        "access-control-allow-credentials": "true",
+        "ratelimit-policy": "300;w=60",
+        "ratelimit": "limit=300, remaining=296, reset=60",
+        "content-type": "application/json; charset=utf-8",
+        "content-length": "65",
+        "etag": "W/\"41-kiYzjjwmpH/q2ZNj0Ogo46Y/8Fw\""
+      }
+    }
+    [35mresponseTime[39m: 1
+[06:28:46] [32mINFO[39m: [36mrequest completed[39m
+    [35mreq[39m: {
+      "id": 6,
+      "method": "GET",
+      "url": "/api/v1/projects",
+      "query": {},
+      "params": {},
+      "headers": {
+        "host": "localhost:4000",
+        "connection": "keep-alive",
+        "accept": "*/*",
+        "accept-language": "*",
+        "sec-fetch-mode": "cors",
+        "user-agent": "node",
+        "pragma": "no-cache",
+        "cache-control": "no-cache",
+        "accept-encoding": "gzip, deflate"
+      },
+      "remoteAddress": "::1",
+      "remotePort": 63270
+    }
+    [35mres[39m: {
+      "statusCode": 401,
+      "headers": {
+        "content-security-policy": "default-src 'self';base-uri 'self';font-src 'self' https: data:;form-action 'self';frame-ancestors 'self';img-src 'self' data:;object-src 'none';script-src 'self';script-src-attr 'none';style-src 'self' https: 'unsafe-inline';upgrade-insecure-requests",
+        "cross-origin-opener-policy": "same-origin",
+        "cross-origin-resource-policy": "same-origin",
+        "origin-agent-cluster": "?1",
+        "referrer-policy": "no-referrer",
+        "strict-transport-security": "max-age=31536000; includeSubDomains",
+        "x-content-type-options": "nosniff",
+        "x-dns-prefetch-control": "off",
+        "x-download-options": "noopen",
+        "x-frame-options": "SAMEORIGIN",
+        "x-permitted-cross-domain-policies": "none",
+        "x-xss-protection": "0",
+        "access-control-allow-origin": "http://localhost:3000",
+        "vary": "Origin",
+        "access-control-allow-credentials": "true",
+        "ratelimit-policy": "300;w=60",
+        "ratelimit": "limit=300, remaining=295, reset=60",
+        "content-type": "application/json; charset=utf-8",
+        "content-length": "65",
+        "etag": "W/\"41-kiYzjjwmpH/q2ZNj0Ogo46Y/8Fw\""
+      }
+    }
+    [35mresponseTime[39m: 1
+[06:28:46] [32mINFO[39m: [36mrequest completed[39m
+    [35mreq[39m: {
+      "id": 7,
+      "method": "GET",
+      "url": "/api/v1/stats/series?range=24h",
+      "query": {
+        "range": "24h"
+      },
+      "params": {},
+      "headers": {
+        "host": "localhost:4000",
+        "connection": "keep-alive",
+        "accept": "*/*",
+        "accept-language": "*",
+        "sec-fetch-mode": "cors",
+        "user-agent": "node",
+        "pragma": "no-cache",
+        "cache-control": "no-cache",
+        "accept-encoding": "gzip, deflate"
+      },
+      "remoteAddress": "::1",
+      "remotePort": 63271
+    }
+    [35mres[39m: {
+      "statusCode": 401,
+      "headers": {
+        "content-security-policy": "default-src 'self';base-uri 'self';font-src 'self' https: data:;form-action 'self';frame-ancestors 'self';img-src 'self' data:;object-src 'none';script-src 'self';script-src-attr 'none';style-src 'self' https: 'unsafe-inline';upgrade-insecure-requests",
+        "cross-origin-opener-policy": "same-origin",
+        "cross-origin-resource-policy": "same-origin",
+        "origin-agent-cluster": "?1",
+        "referrer-policy": "no-referrer",
+        "strict-transport-security": "max-age=31536000; includeSubDomains",
+        "x-content-type-options": "nosniff",
+        "x-dns-prefetch-control": "off",
+        "x-download-options": "noopen",
+        "x-frame-options": "SAMEORIGIN",
+        "x-permitted-cross-domain-policies": "none",
+        "x-xss-protection": "0",
+        "access-control-allow-origin": "http://localhost:3000",
+        "vary": "Origin",
+        "access-control-allow-credentials": "true",
+        "ratelimit-policy": "300;w=60",
+        "ratelimit": "limit=300, remaining=294, reset=60",
+        "content-type": "application/json; charset=utf-8",
+        "content-length": "65",
+        "etag": "W/\"41-kiYzjjwmpH/q2ZNj0Ogo46Y/8Fw\""
+      }
+    }
+    [35mresponseTime[39m: 1
+[06:28:46] [32mINFO[39m: [36mrequest completed[39m
+    [35mreq[39m: {
+      "id": 8,
+      "method": "GET",
+      "url": "/api/v1/stats/series?range=7d",
+      "query": {
+        "range": "7d"
+      },
+      "params": {},
+      "headers": {
+        "host": "localhost:4000",
+        "connection": "keep-alive",
+        "accept": "*/*",
+        "accept-language": "*",
+        "sec-fetch-mode": "cors",
+        "user-agent": "node",
+        "pragma": "no-cache",
+        "cache-control": "no-cache",
+        "accept-encoding": "gzip, deflate"
+      },
+      "remoteAddress": "::1",
+      "remotePort": 63272
+    }
+    [35mres[39m: {
+      "statusCode": 401,
+      "headers": {
+        "content-security-policy": "default-src 'self';base-uri 'self';font-src 'self' https: data:;form-action 'self';frame-ancestors 'self';img-src 'self' data:;object-src 'none';script-src 'self';script-src-attr 'none';style-src 'self' https: 'unsafe-inline';upgrade-insecure-requests",
+        "cross-origin-opener-policy": "same-origin",
+        "cross-origin-resource-policy": "same-origin",
+        "origin-agent-cluster": "?1",
+        "referrer-policy": "no-referrer",
+        "strict-transport-security": "max-age=31536000; includeSubDomains",
+        "x-content-type-options": "nosniff",
+        "x-dns-prefetch-control": "off",
+        "x-download-options": "noopen",
+        "x-frame-options": "SAMEORIGIN",
+        "x-permitted-cross-domain-policies": "none",
+        "x-xss-protection": "0",
+        "access-control-allow-origin": "http://localhost:3000",
+        "vary": "Origin",
+        "access-control-allow-credentials": "true",
+        "ratelimit-policy": "300;w=60",
+        "ratelimit": "limit=300, remaining=293, reset=60",
+        "content-type": "application/json; charset=utf-8",
+        "content-length": "65",
+        "etag": "W/\"41-kiYzjjwmpH/q2ZNj0Ogo46Y/8Fw\""
+      }
+    }
+    [35mresponseTime[39m: 1
+[06:28:46] [32mINFO[39m: [36mrequest completed[39m
+    [35mreq[39m: {
+      "id": 9,
+      "method": "GET",
+      "url": "/api/v1/stats/series?range=30d",
+      "query": {
+        "range": "30d"
+      },
+      "params": {},
+      "headers": {
+        "host": "localhost:4000",
+        "connection": "keep-alive",
+        "accept": "*/*",
+        "accept-language": "*",
+        "sec-fetch-mode": "cors",
+        "user-agent": "node",
+        "pragma": "no-cache",
+        "cache-control": "no-cache",
+        "accept-encoding": "gzip, deflate"
+      },
+      "remoteAddress": "::1",
+      "remotePort": 63273
+    }
+    [35mres[39m: {
+      "statusCode": 401,
+      "headers": {
+        "content-security-policy": "default-src 'self';base-uri 'self';font-src 'self' https: data:;form-action 'self';frame-ancestors 'self';img-src 'self' data:;object-src 'none';script-src 'self';script-src-attr 'none';style-src 'self' https: 'unsafe-inline';upgrade-insecure-requests",
+        "cross-origin-opener-policy": "same-origin",
+        "cross-origin-resource-policy": "same-origin",
+        "origin-agent-cluster": "?1",
+        "referrer-policy": "no-referrer",
+        "strict-transport-security": "max-age=31536000; includeSubDomains",
+        "x-content-type-options": "nosniff",
+        "x-dns-prefetch-control": "off",
+        "x-download-options": "noopen",
+        "x-frame-options": "SAMEORIGIN",
+        "x-permitted-cross-domain-policies": "none",
+        "x-xss-protection": "0",
+        "access-control-allow-origin": "http://localhost:3000",
+        "vary": "Origin",
+        "access-control-allow-credentials": "true",
+        "ratelimit-policy": "300;w=60",
+        "ratelimit": "limit=300, remaining=292, reset=60",
+        "content-type": "application/json; charset=utf-8",
+        "content-length": "65",
+        "etag": "W/\"41-kiYzjjwmpH/q2ZNj0Ogo46Y/8Fw\""
+      }
+    }
+    [35mresponseTime[39m: 1
+[06:28:47] [32mINFO[39m: [36mrequest completed[39m
+    [35mreq[39m: {
+      "id": 10,
+      "method": "POST",
+      "url": "/api/v1/auth/login",
+      "query": {},
+      "params": {},
+      "headers": {
+        "user-agent": "Mozilla/5.0 (Windows NT; Windows NT 10.0; en-US) WindowsPowerShell/5.1.26100.9818",
+        "content-type": "application/json",
+        "host": "localhost:4000",
+        "content-length": "73",
+        "expect": "100-continue",
+        "connection": "Keep-Alive"
+      },
+      "remoteAddress": "::1",
+      "remotePort": 63277
+    }
+    [35mres[39m: {
+      "statusCode": 200,
+      "headers": {
+        "content-security-policy": "default-src 'self';base-uri 'self';font-src 'self' https: data:;form-action 'self';frame-ancestors 'self';img-src 'self' data:;object-src 'none';script-src 'self';script-src-attr 'none';style-src 'self' https: 'unsafe-inline';upgrade-insecure-requests",
+        "cross-origin-opener-policy": "same-origin",
+        "cross-origin-resource-policy": "same-origin",
+        "origin-agent-cluster": "?1",
+        "referrer-policy": "no-referrer",
+        "strict-transport-security": "max-age=31536000; includeSubDomains",
+        "x-content-type-options": "nosniff",
+        "x-dns-prefetch-control": "off",
+        "x-download-options": "noopen",
+        "x-frame-options": "SAMEORIGIN",
+        "x-permitted-cross-domain-policies": "none",
+        "x-xss-protection": "0",
+        "access-control-allow-origin": "http://localhost:3000",
+        "vary": "Origin",
+        "access-control-allow-credentials": "true",
+        "ratelimit-policy": "30;w=900",
+        "ratelimit": "limit=30, remaining=28, reset=900",
+        "set-cookie": [
+          "sp_at=eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJzdWIiOiI2YjFlM2FkOWRkMmMxNjA1YzYzYTZhYzkiLCJ3aWQiOiI2YjFlM2FkOWRkMmMxNjA1YzYzYTZhY2EiLCJyb2xlIjoib3duZXIiLCJ0eXAiOiJhY2Nlc3MiLCJpYXQiOjE3OTcxNDMzMjcsImV4cCI6MTc5NzE0NDIyN30.d5pDjxwIcJNWJ2qwj_JCzZh2qYJij65mKmVKas10HkA; Max-Age=900; Path=/; Expires=Sun, 13 Dec 2026 06:43:47 GMT; HttpOnly; SameSite=Lax",
+          "sp_rt=eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJzdWIiOiI2YjFlM2FkOWRkMmMxNjA1YzYzYTZhYzkiLCJ3aWQiOiI2YjFlM2FkOWRkMmMxNjA1YzYzYTZhY2EiLCJyb2xlIjoib3duZXIiLCJ0eXAiOiJyZWZyZXNoIiwiaWF0IjoxNzk3MTQzMzI3LCJleHAiOjE3OTk3MzUzMjd9.E8H8CuZfmN7fERR2FULX4d98D1eenBnpBXzJ6DEdbD0; Max-Age=2592000; Path=/api/v1/auth; Expires=Tue, 12 Jan 2027 06:28:47 GMT; HttpOnly; SameSite=Lax"
+        ],
+        "content-type": "application/json; charset=utf-8",
+        "content-length": "176",
+        "etag": "W/\"b0-ncE4FlW0kJWzAIlQ8ZZhHslavQA\""
+      }
+    }
+    [35mresponseTime[39m: 378
+[06:28:48] [32mINFO[39m: [36mrequest completed[39m
+    [35mreq[39m: {
+      "id": 11,
+      "method": "GET",
+      "url": "/api/v1/auth/me",
+      "query": {},
+      "params": {},
+      "headers": {
+        "host": "localhost:4000",
+        "connection": "keep-alive",
+        "cookie": "sp_at=eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJzdWIiOiI2YjFlM2FkOWRkMmMxNjA1YzYzYTZhYzkiLCJ3aWQiOiI2YjFlM2FkOWRkMmMxNjA1YzYzYTZhY2EiLCJyb2xlIjoib3duZXIiLCJ0eXAiOiJhY2Nlc3MiLCJpYXQiOjE3OTcxNDMzMjcsImV4cCI6MTc5NzE0NDIyN30.d5pDjxwIcJNWJ2qwj_JCzZh2qYJij65mKmVKas10HkA",
+        "accept": "*/*",
+        "accept-language": "*",
+        "sec-fetch-mode": "cors",
+        "user-agent": "node",
+        "pragma": "no-cache",
+        "cache-control": "no-cache",
+        "accept-encoding": "gzip, deflate"
+      },
+      "remoteAddress": "::1",
+      "remotePort": 63266
+    }
+    [35mres[39m: {
+      "statusCode": 200,
+      "headers": {
+        "content-security-policy": "default-src 'self';base-uri 'self';font-src 'self' https: data:;form-action 'self';frame-ancestors 'self';img-src 'self' data:;object-src 'none';script-src 'self';script-src-attr 'none';style-src 'self' https: 'unsafe-inline';upgrade-insecure-requests",
+        "cross-origin-opener-policy": "same-origin",
+        "cross-origin-resource-policy": "same-origin",
+        "origin-agent-cluster": "?1",
+        "referrer-policy": "no-referrer",
+        "strict-transport-security": "max-age=31536000; includeSubDomains",
+        "x-content-type-options": "nosniff",
+        "x-dns-prefetch-control": "off",
+        "x-download-options": "noopen",
+        "x-frame-options": "SAMEORIGIN",
+        "x-permitted-cross-domain-policies": "none",
+        "x-xss-protection": "0",
+        "access-control-allow-origin": "http://localhost:3000",
+        "vary": "Origin",
+        "access-control-allow-credentials": "true",
+        "ratelimit-policy": "30;w=900",
+        "ratelimit": "limit=30, remaining=27, reset=899",
+        "content-type": "application/json; charset=utf-8",
+        "content-length": "933",
+        "etag": "W/\"3a5-BSivWmdvdVou1Prx5cEOyKf5oDo\""
+      }
+    }
+    [35mresponseTime[39m: 48
+[06:28:48] [32mINFO[39m: [36mrequest completed[39m
+    [35mreq[39m: {
+      "id": 17,
+      "method": "GET",
+      "url": "/api/v1/stats/series?range=7d",
+      "query": {
+        "range": "7d"
+      },
+      "params": {},
+      "headers": {
+        "host": "localhost:4000",
+        "connection": "keep-alive",
+        "cookie": "sp_at=eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJzdWIiOiI2YjFlM2FkOWRkMmMxNjA1YzYzYTZhYzkiLCJ3aWQiOiI2YjFlM2FkOWRkMmMxNjA1YzYzYTZhY2EiLCJyb2xlIjoib3duZXIiLCJ0eXAiOiJhY2Nlc3MiLCJpYXQiOjE3OTcxNDMzMjcsImV4cCI6MTc5NzE0NDIyN30.d5pDjxwIcJNWJ2qwj_JCzZh2qYJij65mKmVKas10HkA",
+        "accept": "*/*",
+        "accept-language": "*",
+        "sec-fetch-mode": "cors",
+        "user-agent": "node",
+        "pragma": "no-cache",
+        "cache-control": "no-cache",
+        "accept-encoding": "gzip, deflate"
+      },
+      "remoteAddress": "::1",
+      "remotePort": 63272
+    }
+    [35mres[39m: {
+      "statusCode": 200,
+      "headers": {
+        "content-security-policy": "default-src 'self';base-uri 'self';font-src 'self' https: data:;form-action 'self';frame-ancestors 'self';img-src 'self' data:;object-src 'none';script-src 'self';script-src-attr 'none';style-src 'self' https: 'unsafe-inline';upgrade-insecure-requests",
+        "cross-origin-opener-policy": "same-origin",
+        "cross-origin-resource-policy": "same-origin",
+        "origin-agent-cluster": "?1",
+        "referrer-policy": "no-referrer",
+        "strict-transport-security": "max-age=31536000; includeSubDomains",
+        "x-content-type-options": "nosniff",
+        "x-dns-prefetch-control": "off",
+        "x-download-options": "noopen",
+        "x-frame-options": "SAMEORIGIN",
+        "x-permitted-cross-domain-policies": "none",
+        "x-xss-protection": "0",
+        "access-control-allow-origin": "http://localhost:3000",
+        "vary": "Origin",
+        "access-control-allow-credentials": "true",
+        "ratelimit-policy": "300;w=60",
+        "ratelimit": "limit=300, remaining=284, reset=59",
+        "content-type": "application/json; charset=utf-8",
+        "content-length": "11",
+        "etag": "W/\"b-EFAlOux7Kcr/ZEgGkn2r+oFAbu4\""
+      }
+    }
+    [35mresponseTime[39m: 36
+[06:28:48] [32mINFO[39m: [36mrequest completed[39m
+    [35mreq[39m: {
+      "id": 14,
+      "method": "GET",
+      "url": "/api/v1/incidents?window=30",
+      "query": {
+        "window": "30"
+      },
+      "params": {},
+      "headers": {
+        "host": "localhost:4000",
+        "connection": "keep-alive",
+        "cookie": "sp_at=eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJzdWIiOiI2YjFlM2FkOWRkMmMxNjA1YzYzYTZhYzkiLCJ3aWQiOiI2YjFlM2FkOWRkMmMxNjA1YzYzYTZhY2EiLCJyb2xlIjoib3duZXIiLCJ0eXAiOiJhY2Nlc3MiLCJpYXQiOjE3OTcxNDMzMjcsImV4cCI6MTc5NzE0NDIyN30.d5pDjxwIcJNWJ2qwj_JCzZh2qYJij65mKmVKas10HkA",
+        "accept": "*/*",
+        "accept-language": "*",
+        "sec-fetch-mode": "cors",
+        "user-agent": "node",
+        "pragma": "no-cache",
+        "cache-control": "no-cache",
+        "accept-encoding": "gzip, deflate"
+      },
+      "remoteAddress": "::1",
+      "remotePort": 63269
+    }
+    [35mres[39m: {
+      "statusCode": 200,
+      "headers": {
+        "content-security-policy": "default-src 'self';base-uri 'self';font-src 'self' https: data:;form-action 'self';frame-ancestors 'self';img-src 'self' data:;object-src 'none';script-src 'self';script-src-attr 'none';style-src 'self' https: 'unsafe-inline';upgrade-insecure-requests",
+        "cross-origin-opener-policy": "same-origin",
+        "cross-origin-resource-policy": "same-origin",
+        "origin-agent-cluster": "?1",
+        "referrer-policy": "no-referrer",
+        "strict-transport-security": "max-age=31536000; includeSubDomains",
+        "x-content-type-options": "nosniff",
+        "x-dns-prefetch-control": "off",
+        "x-download-options": "noopen",
+        "x-frame-options": "SAMEORIGIN",
+        "x-permitted-cross-domain-policies": "none",
+        "x-xss-protection": "0",
+        "access-control-allow-origin": "http://localhost:3000",
+        "vary": "Origin",
+        "access-control-allow-credentials": "true",
+        "ratelimit-policy": "300;w=60",
+        "ratelimit": "limit=300, remaining=287, reset=59",
+        "content-type": "application/json; charset=utf-8",
+        "content-length": "7583",
+        "etag": "W/\"1d9f-dzheAPPLX6ItOSn/nmavbWMX6Ns\""
+      }
+    }
+    [35mresponseTime[39m: 52
+[06:28:48] [32mINFO[39m: [36mrequest completed[39m
+    [35mreq[39m: {
+      "id": 15,
+      "method": "GET",
+      "url": "/api/v1/projects",
+      "query": {},
+      "params": {},
+      "headers": {
+        "host": "localhost:4000",
+        "connection": "keep-alive",
+        "cookie": "sp_at=eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJzdWIiOiI2YjFlM2FkOWRkMmMxNjA1YzYzYTZhYzkiLCJ3aWQiOiI2YjFlM2FkOWRkMmMxNjA1YzYzYTZhY2EiLCJyb2xlIjoib3duZXIiLCJ0eXAiOiJhY2Nlc3MiLCJpYXQiOjE3OTcxNDMzMjcsImV4cCI6MTc5NzE0NDIyN30.d5pDjxwIcJNWJ2qwj_JCzZh2qYJij65mKmVKas10HkA",
+        "accept": "*/*",
+        "accept-language": "*",
+        "sec-fetch-mode": "cors",
+        "user-agent": "node",
+        "pragma": "no-cache",
+        "cache-control": "no-cache",
+        "accept-encoding": "gzip, deflate"
+      },
+      "remoteAddress": "::1",
+      "remotePort": 63270
+    }
+    [35mres[39m: {
+      "statusCode": 200,
+      "headers": {
+        "content-security-policy": "default-src 'self';base-uri 'self';font-src 'self' https: data:;form-action 'self';frame-ancestors 'self';img-src 'self' data:;object-src 'none';script-src 'self';script-src-attr 'none';style-src 'self' https: 'unsafe-inline';upgrade-insecure-requests",
+        "cross-origin-opener-policy": "same-origin",
+        "cross-origin-resource-policy": "same-origin",
+        "origin-agent-cluster": "?1",
+        "referrer-policy": "no-referrer",
+        "strict-transport-security": "max-age=31536000; includeSubDomains",
+        "x-content-type-options": "nosniff",
+        "x-dns-prefetch-control": "off",
+        "x-download-options": "noopen",
+        "x-frame-options": "SAMEORIGIN",
+        "x-permitted-cross-domain-policies": "none",
+        "x-xss-protection": "0",
+        "access-control-allow-origin": "http://localhost:3000",
+        "vary": "Origin",
+        "access-control-allow-credentials": "true",
+        "ratelimit-policy": "300;w=60",
+        "ratelimit": "limit=300, remaining=286, reset=59",
+        "content-type": "application/json; charset=utf-8",
+        "content-length": "2352",
+        "etag": "W/\"930-vrXxe+eCQu2ZS8pDP0xL/4b+TUA\""
+      }
+    }
+    [35mresponseTime[39m: 50
+[06:28:48] [32mINFO[39m: [36mrequest completed[39m
+    [35mreq[39m: {
+      "id": 18,
+      "method": "GET",
+      "url": "/api/v1/stats/series?range=30d",
+      "query": {
+        "range": "30d"
+      },
+      "params": {},
+      "headers": {
+        "host": "localhost:4000",
+        "connection": "keep-alive",
+        "cookie": "sp_at=eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJzdWIiOiI2YjFlM2FkOWRkMmMxNjA1YzYzYTZhYzkiLCJ3aWQiOiI2YjFlM2FkOWRkMmMxNjA1YzYzYTZhY2EiLCJyb2xlIjoib3duZXIiLCJ0eXAiOiJhY2Nlc3MiLCJpYXQiOjE3OTcxNDMzMjcsImV4cCI6MTc5NzE0NDIyN30.d5pDjxwIcJNWJ2qwj_JCzZh2qYJij65mKmVKas10HkA",
+        "accept": "*/*",
+        "accept-language": "*",
+        "sec-fetch-mode": "cors",
+        "user-agent": "node",
+        "pragma": "no-cache",
+        "cache-control": "no-cache",
+        "accept-encoding": "gzip, deflate"
+      },
+      "remoteAddress": "::1",
+      "remotePort": 63273
+    }
+    [35mres[39m: {
+      "statusCode": 200,
+      "headers": {
+        "content-security-policy": "default-src 'self';base-uri 'self';font-src 'self' https: data:;form-action 'self';frame-ancestors 'self';img-src 'self' data:;object-src 'none';script-src 'self';script-src-attr 'none';style-src 'self' https: 'unsafe-inline';upgrade-insecure-requests",
+        "cross-origin-opener-policy": "same-origin",
+        "cross-origin-resource-policy": "same-origin",
+        "origin-agent-cluster": "?1",
+        "referrer-policy": "no-referrer",
+        "strict-transport-security": "max-age=31536000; includeSubDomains",
+        "x-content-type-options": "nosniff",
+        "x-dns-prefetch-control": "off",
+        "x-download-options": "noopen",
+        "x-frame-options": "SAMEORIGIN",
+        "x-permitted-cross-domain-policies": "none",
+        "x-xss-protection": "0",
+        "access-control-allow-origin": "http://localhost:3000",
+        "vary": "Origin",
+        "access-control-allow-credentials": "true",
+        "ratelimit-policy": "300;w=60",
+        "ratelimit": "limit=300, remaining=283, reset=59",
+        "content-type": "application/json; charset=utf-8",
+        "content-length": "11",
+        "etag": "W/\"b-EFAlOux7Kcr/ZEgGkn2r+oFAbu4\""
+      }
+    }
+    [35mresponseTime[39m: 43
+[06:28:48] [32mINFO[39m: [36mrequest completed[39m
+    [35mreq[39m: {
+      "id": 12,
+      "method": "GET",
+      "url": "/api/v1/stats",
+      "query": {},
+      "params": {},
+      "headers": {
+        "host": "localhost:4000",
+        "connection": "keep-alive",
+        "cookie": "sp_at=eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJzdWIiOiI2YjFlM2FkOWRkMmMxNjA1YzYzYTZhYzkiLCJ3aWQiOiI2YjFlM2FkOWRkMmMxNjA1YzYzYTZhY2EiLCJyb2xlIjoib3duZXIiLCJ0eXAiOiJhY2Nlc3MiLCJpYXQiOjE3OTcxNDMzMjcsImV4cCI6MTc5NzE0NDIyN30.d5pDjxwIcJNWJ2qwj_JCzZh2qYJij65mKmVKas10HkA",
+        "accept": "*/*",
+        "accept-language": "*",
+        "sec-fetch-mode": "cors",
+        "user-agent": "node",
+        "pragma": "no-cache",
+        "cache-control": "no-cache",
+        "accept-encoding": "gzip, deflate"
+      },
+      "remoteAddress": "::1",
+      "remotePort": 63267
+    }
+    [35mres[39m: {
+      "statusCode": 200,
+      "headers": {
+        "content-security-policy": "default-src 'self';base-uri 'self';font-src 'self' https: data:;form-action 'self';frame-ancestors 'self';img-src 'self' data:;object-src 'none';script-src 'self';script-src-attr 'none';style-src 'self' https: 'unsafe-inline';upgrade-insecure-requests",
+        "cross-origin-opener-policy": "same-origin",
+        "cross-origin-resource-policy": "same-origin",
+        "origin-agent-cluster": "?1",
+        "referrer-policy": "no-referrer",
+        "strict-transport-security": "max-age=31536000; includeSubDomains",
+        "x-content-type-options": "nosniff",
+        "x-dns-prefetch-control": "off",
+        "x-download-options": "noopen",
+        "x-frame-options": "SAMEORIGIN",
+        "x-permitted-cross-domain-policies": "none",
+        "x-xss-protection": "0",
+        "access-control-allow-origin": "http://localhost:3000",
+        "vary": "Origin",
+        "access-control-allow-credentials": "true",
+        "ratelimit-policy": "300;w=60",
+        "ratelimit": "limit=300, remaining=289, reset=59",
+        "content-type": "application/json; charset=utf-8",
+        "content-length": "237",
+        "etag": "W/\"ed-jsl/vIp6EjelZpiVAXmoA7dXUJg\""
+      }
+    }
+    [35mresponseTime[39m: 72
+[06:28:48] [32mINFO[39m: [36mrequest completed[39m
+    [35mreq[39m: {
+      "id": 19,
+      "method": "GET",
+      "url": "/api/v1/notifications",
+      "query": {},
+      "params": {},
+      "headers": {
+        "host": "localhost:4000",
+        "connection": "keep-alive",
+        "cookie": "sp_at=eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJzdWIiOiI2YjFlM2FkOWRkMmMxNjA1YzYzYTZhYzkiLCJ3aWQiOiI2YjFlM2FkOWRkMmMxNjA1YzYzYTZhY2EiLCJyb2xlIjoib3duZXIiLCJ0eXAiOiJhY2Nlc3MiLCJpYXQiOjE3OTcxNDMzMjcsImV4cCI6MTc5NzE0NDIyN30.d5pDjxwIcJNWJ2qwj_JCzZh2qYJij65mKmVKas10HkA",
+        "accept": "*/*",
+        "accept-language": "*",
+        "sec-fetch-mode": "cors",
+        "user-agent": "node",
+        "pragma": "no-cache",
+        "cache-control": "no-cache",
+        "accept-encoding": "gzip, deflate"
+      },
+      "remoteAddress": "::1",
+      "remotePort": 63284
+    }
+    [35mres[39m: {
+      "statusCode": 200,
+      "headers": {
+        "content-security-policy": "default-src 'self';base-uri 'self';font-src 'self' https: data:;form-action 'self';frame-ancestors 'self';img-src 'self' data:;object-src 'none';script-src 'self';script-src-attr 'none';style-src 'self' https: 'unsafe-inline';upgrade-insecure-requests",
+        "cross-origin-opener-policy": "same-origin",
+        "cross-origin-resource-policy": "same-origin",
+        "origin-agent-cluster": "?1",
+        "referrer-policy": "no-referrer",
+        "strict-transport-security": "max-age=31536000; includeSubDomains",
+        "x-content-type-options": "nosniff",
+        "x-dns-prefetch-control": "off",
+        "x-download-options": "noopen",
+        "x-frame-options": "SAMEORIGIN",
+        "x-permitted-cross-domain-policies": "none",
+        "x-xss-protection": "0",
+        "access-control-allow-origin": "http://localhost:3000",
+        "vary": "Origin",
+        "access-control-allow-credentials": "true",
+        "ratelimit-policy": "300;w=60",
+        "ratelimit": "limit=300, remaining=282, reset=59",
+        "content-type": "application/json; charset=utf-8",
+        "content-length": "1324",
+        "etag": "W/\"52c-VEnTJBwBLYZvvU/Rsr0KZDn6tB0\""
+      }
+    }
+    [35mresponseTime[39m: 8
+[06:28:48] [32mINFO[39m: [36mrequest completed[39m
+    [35mreq[39m: {
+      "id": 13,
+      "method": "GET",
+      "url": "/api/v1/monitors",
+      "query": {},
+      "params": {},
+      "headers": {
+        "host": "localhost:4000",
+        "connection": "keep-alive",
+        "cookie": "sp_at=eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJzdWIiOiI2YjFlM2FkOWRkMmMxNjA1YzYzYTZhYzkiLCJ3aWQiOiI2YjFlM2FkOWRkMmMxNjA1YzYzYTZhY2EiLCJyb2xlIjoib3duZXIiLCJ0eXAiOiJhY2Nlc3MiLCJpYXQiOjE3OTcxNDMzMjcsImV4cCI6MTc5NzE0NDIyN30.d5pDjxwIcJNWJ2qwj_JCzZh2qYJij65mKmVKas10HkA",
+        "accept": "*/*",
+        "accept-language": "*",
+        "sec-fetch-mode": "cors",
+        "user-agent": "node",
+        "pragma": "no-cache",
+        "cache-control": "no-cache",
+        "accept-encoding": "gzip, deflate"
+      },
+      "remoteAddress": "::1",
+      "remotePort": 63268
+    }
+    [35mres[39m: {
+      "statusCode": 200,
+      "headers": {
+        "content-security-policy": "default-src 'self';base-uri 'self';font-src 'self' https: data:;form-action 'self';frame-ancestors 'self';img-src 'self' data:;object-src 'none';script-src 'self';script-src-attr 'none';style-src 'self' https: 'unsafe-inline';upgrade-insecure-requests",
+        "cross-origin-opener-policy": "same-origin",
+        "cross-origin-resource-policy": "same-origin",
+        "origin-agent-cluster": "?1",
+        "referrer-policy": "no-referrer",
+        "strict-transport-security": "max-age=31536000; includeSubDomains",
+        "x-content-type-options": "nosniff",
+        "x-dns-prefetch-control": "off",
+        "x-download-options": "noopen",
+        "x-frame-options": "SAMEORIGIN",
+        "x-permitted-cross-domain-policies": "none",
+        "x-xss-protection": "0",
+        "access-control-allow-origin": "http://localhost:3000",
+        "vary": "Origin",
+        "access-control-allow-credentials": "true",
+        "ratelimit-policy": "300;w=60",
+        "ratelimit": "limit=300, remaining=288, reset=59",
+        "content-type": "application/json; charset=utf-8",
+        "content-length": "44339",
+        "etag": "W/\"ad33-h0RVZTdu3MLGu2HGoRg5UhjGPZU\""
+      }
+    }
+    [35mresponseTime[39m: 81
+[06:28:48] [32mINFO[39m: [36mrequest completed[39m
+    [35mreq[39m: {
+      "id": 16,
+      "method": "GET",
+      "url": "/api/v1/stats/series?range=24h",
+      "query": {
+        "range": "24h"
+      },
+      "params": {},
+      "headers": {
+        "host": "localhost:4000",
+        "connection": "keep-alive",
+        "cookie": "sp_at=eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJzdWIiOiI2YjFlM2FkOWRkMmMxNjA1YzYzYTZhYzkiLCJ3aWQiOiI2YjFlM2FkOWRkMmMxNjA1YzYzYTZhY2EiLCJyb2xlIjoib3duZXIiLCJ0eXAiOiJhY2Nlc3MiLCJpYXQiOjE3OTcxNDMzMjcsImV4cCI6MTc5NzE0NDIyN30.d5pDjxwIcJNWJ2qwj_JCzZh2qYJij65mKmVKas10HkA",
+        "accept": "*/*",
+        "accept-language": "*",
+        "sec-fetch-mode": "cors",
+        "user-agent": "node",
+        "pragma": "no-cache",
+        "cache-control": "no-cache",
+        "accept-encoding": "gzip, deflate"
+      },
+      "remoteAddress": "::1",
+      "remotePort": 63271
+    }
+    [35mres[39m: {
+      "statusCode": 200,
+      "headers": {
+        "content-security-policy": "default-src 'self';base-uri 'self';font-src 'self' https: data:;form-action 'self';frame-ancestors 'self';img-src 'self' data:;object-src 'none';script-src 'self';script-src-attr 'none';style-src 'self' https: 'unsafe-inline';upgrade-insecure-requests",
+        "cross-origin-opener-policy": "same-origin",
+        "cross-origin-resource-policy": "same-origin",
+        "origin-agent-cluster": "?1",
+        "referrer-policy": "no-referrer",
+        "strict-transport-security": "max-age=31536000; includeSubDomains",
+        "x-content-type-options": "nosniff",
+        "x-dns-prefetch-control": "off",
+        "x-download-options": "noopen",
+        "x-frame-options": "SAMEORIGIN",
+        "x-permitted-cross-domain-policies": "none",
+        "x-xss-protection": "0",
+        "access-control-allow-origin": "http://localhost:3000",
+        "vary": "Origin",
+        "access-control-allow-credentials": "true",
+        "ratelimit-policy": "300;w=60",
+        "ratelimit": "limit=300, remaining=285, reset=59",
+        "content-type": "application/json; charset=utf-8",
+        "content-length": "11",
+        "etag": "W/\"b-EFAlOux7Kcr/ZEgGkn2r+oFAbu4\""
+      }
+    }
+    [35mresponseTime[39m: 70
+[06:28:49] [32mINFO[39m: [36mrequest completed[39m
+    [35mreq[39m: {
+      "id": 20,
+      "method": "GET",
+      "url": "/api/v1/auth/me",
+      "query": {},
+      "params": {},
+      "headers": {
+        "host": "localhost:4000",
+        "connection": "keep-alive",
+        "cookie": "sp_at=eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJzdWIiOiI2YjFlM2FkOWRkMmMxNjA1YzYzYTZhYzkiLCJ3aWQiOiI2YjFlM2FkOWRkMmMxNjA1YzYzYTZhY2EiLCJyb2xlIjoib3duZXIiLCJ0eXAiOiJhY2Nlc3MiLCJpYXQiOjE3OTcxNDMzMjcsImV4cCI6MTc5NzE0NDIyN30.d5pDjxwIcJNWJ2qwj_JCzZh2qYJij65mKmVKas10HkA",
+        "accept": "*/*",
+        "accept-language": "*",
+        "sec-fetch-mode": "cors",
+        "user-agent": "node",
+        "pragma": "no-cache",
+        "cache-control": "no-cache",
+        "accept-encoding": "gzip, deflate"
+      },
+      "remoteAddress": "::1",
+      "remotePort": 63266
+    }
+    [35mres[39m: {
+      "statusCode": 200,
+      "headers": {
+        "content-security-policy": "default-src 'self';base-uri 'self';font-src 'self' https: data:;form-action 'self';frame-ancestors 'self';img-src 'self' data:;object-src 'none';script-src 'self';script-src-attr 'none';style-src 'self' https: 'unsafe-inline';upgrade-insecure-requests",
+        "cross-origin-opener-policy": "same-origin",
+        "cross-origin-resource-policy": "same-origin",
+        "origin-agent-cluster": "?1",
+        "referrer-policy": "no-referrer",
+        "strict-transport-security": "max-age=31536000; includeSubDomains",
+        "x-content-type-options": "nosniff",
+        "x-dns-prefetch-control": "off",
+        "x-download-options": "noopen",
+        "x-frame-options": "SAMEORIGIN",
+        "x-permitted-cross-domain-policies": "none",
+        "x-xss-protection": "0",
+        "access-control-allow-origin": "http://localhost:3000",
+        "vary": "Origin",
+        "access-control-allow-credentials": "true",
+        "ratelimit-policy": "30;w=900",
+        "ratelimit": "limit=30, remaining=26, reset=898",
+        "content-type": "application/json; charset=utf-8",
+        "content-length": "933",
+        "etag": "W/\"3a5-BSivWmdvdVou1Prx5cEOyKf5oDo\""
+      }
+    }
+    [35mresponseTime[39m: 4
+[06:28:49] [32mINFO[39m: [36mrequest completed[39m
+    [35mreq[39m: {
+      "id": 21,
+      "method": "GET",
+      "url": "/api/v1/notifications",
+      "query": {},
+      "params": {},
+      "headers": {
+        "host": "localhost:4000",
+        "connection": "keep-alive",
+        "cookie": "sp_at=eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJzdWIiOiI2YjFlM2FkOWRkMmMxNjA1YzYzYTZhYzkiLCJ3aWQiOiI2YjFlM2FkOWRkMmMxNjA1YzYzYTZhY2EiLCJyb2xlIjoib3duZXIiLCJ0eXAiOiJhY2Nlc3MiLCJpYXQiOjE3OTcxNDMzMjcsImV4cCI6MTc5NzE0NDIyN30.d5pDjxwIcJNWJ2qwj_JCzZh2qYJij65mKmVKas10HkA",
+        "accept": "*/*",
+        "accept-language": "*",
+        "sec-fetch-mode": "cors",
+        "user-agent": "node",
+        "pragma": "no-cache",
+        "cache-control": "no-cache",
+        "accept-encoding": "gzip, deflate"
+      },
+      "remoteAddress": "::1",
+      "remotePort": 63267
+    }
+    [35mres[39m: {
+      "statusCode": 200,
+      "headers": {
+        "content-security-policy": "default-src 'self';base-uri 'self';font-src 'self' https: data:;form-action 'self';frame-ancestors 'self';img-src 'self' data:;object-src 'none';script-src 'self';script-src-attr 'none';style-src 'self' https: 'unsafe-inline';upgrade-insecure-requests",
+        "cross-origin-opener-policy": "same-origin",
+        "cross-origin-resource-policy": "same-origin",
+        "origin-agent-cluster": "?1",
+        "referrer-policy": "no-referrer",
+        "strict-transport-security": "max-age=31536000; includeSubDomains",
+        "x-content-type-options": "nosniff",
+        "x-dns-prefetch-control": "off",
+        "x-download-options": "noopen",
+        "x-frame-options": "SAMEORIGIN",
+        "x-permitted-cross-domain-policies": "none",
+        "x-xss-protection": "0",
+        "access-control-allow-origin": "http://localhost:3000",
+        "vary": "Origin",
+        "access-control-allow-credentials": "true",
+        "ratelimit-policy": "300;w=60",
+        "ratelimit": "limit=300, remaining=280, reset=58",
+        "content-type": "application/json; charset=utf-8",
+        "content-length": "1324",
+        "etag": "W/\"52c-VEnTJBwBLYZvvU/Rsr0KZDn6tB0\""
+      }
+    }
+    [35mresponseTime[39m: 3
+[06:28:49] [32mINFO[39m: [36mrequest completed[39m
+    [35mreq[39m: {
+      "id": 22,
+      "method": "GET",
+      "url": "/api/v1/auth/me",
+      "query": {},
+      "params": {},
+      "headers": {
+        "host": "localhost:4000",
+        "connection": "keep-alive",
+        "cookie": "sp_at=eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJzdWIiOiI2YjFlM2FkOWRkMmMxNjA1YzYzYTZhYzkiLCJ3aWQiOiI2YjFlM2FkOWRkMmMxNjA1YzYzYTZhY2EiLCJyb2xlIjoib3duZXIiLCJ0eXAiOiJhY2Nlc3MiLCJpYXQiOjE3OTcxNDMzMjcsImV4cCI6MTc5NzE0NDIyN30.d5pDjxwIcJNWJ2qwj_JCzZh2qYJij65mKmVKas10HkA",
+        "accept": "*/*",
+        "accept-language": "*",
+        "sec-fetch-mode": "cors",
+        "user-agent": "node",
+        "pragma": "no-cache",
+        "cache-control": "no-cache",
+        "accept-encoding": "gzip, deflate"
+      },
+      "remoteAddress": "::1",
+      "remotePort": 63266
+    }
+    [35mres[39m: {
+      "statusCode": 200,
+      "headers": {
+        "content-security-policy": "default-src 'self';base-uri 'self';font-src 'self' https: data:;form-action 'self';frame-ancestors 'self';img-src 'self' data:;object-src 'none';script-src 'self';script-src-attr 'none';style-src 'self' https: 'unsafe-inline';upgrade-insecure-requests",
+        "cross-origin-opener-policy": "same-origin",
+        "cross-origin-resource-policy": "same-origin",
+        "origin-agent-cluster": "?1",
+        "referrer-policy": "no-referrer",
+        "strict-transport-security": "max-age=31536000; includeSubDomains",
+        "x-content-type-options": "nosniff",
+        "x-dns-prefetch-control": "off",
+        "x-download-options": "noopen",
+        "x-frame-options": "SAMEORIGIN",
+        "x-permitted-cross-domain-policies": "none",
+        "x-xss-protection": "0",
+        "access-control-allow-origin": "http://localhost:3000",
+        "vary": "Origin",
+        "access-control-allow-credentials": "true",
+        "ratelimit-policy": "30;w=900",
+        "ratelimit": "limit=30, remaining=25, reset=897",
+        "content-type": "application/json; charset=utf-8",
+        "content-length": "933",
+        "etag": "W/\"3a5-BSivWmdvdVou1Prx5cEOyKf5oDo\""
+      }
+    }
+    [35mresponseTime[39m: 4
+[06:28:49] [32mINFO[39m: [36mrequest completed[39m
+    [35mreq[39m: {
+      "id": 23,
+      "method": "GET",
+      "url": "/api/v1/notifications",
+      "query": {},
+      "params": {},
+      "headers": {
+        "host": "localhost:4000",
+        "connection": "keep-alive",
+        "cookie": "sp_at=eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJzdWIiOiI2YjFlM2FkOWRkMmMxNjA1YzYzYTZhYzkiLCJ3aWQiOiI2YjFlM2FkOWRkMmMxNjA1YzYzYTZhY2EiLCJyb2xlIjoib3duZXIiLCJ0eXAiOiJhY2Nlc3MiLCJpYXQiOjE3OTcxNDMzMjcsImV4cCI6MTc5NzE0NDIyN30.d5pDjxwIcJNWJ2qwj_JCzZh2qYJij65mKmVKas10HkA",
+        "accept": "*/*",
+        "accept-language": "*",
+        "sec-fetch-mode": "cors",
+        "user-agent": "node",
+        "pragma": "no-cache",
+        "cache-control": "no-cache",
+        "accept-encoding": "gzip, deflate"
+      },
+      "remoteAddress": "::1",
+      "remotePort": 63267
+    }
+    [35mres[39m: {
+      "statusCode": 200,
+      "headers": {
+        "content-security-policy": "default-src 'self';base-uri 'self';font-src 'self' https: data:;form-action 'self';frame-ancestors 'self';img-src 'self' data:;object-src 'none';script-src 'self';script-src-attr 'none';style-src 'self' https: 'unsafe-inline';upgrade-insecure-requests",
+        "cross-origin-opener-policy": "same-origin",
+        "cross-origin-resource-policy": "same-origin",
+        "origin-agent-cluster": "?1",
+        "referrer-policy": "no-referrer",
+        "strict-transport-security": "max-age=31536000; includeSubDomains",
+        "x-content-type-options": "nosniff",
+        "x-dns-prefetch-control": "off",
+        "x-download-options": "noopen",
+        "x-frame-options": "SAMEORIGIN",
+        "x-permitted-cross-domain-policies": "none",
+        "x-xss-protection": "0",
+        "access-control-allow-origin": "http://localhost:3000",
+        "vary": "Origin",
+        "access-control-allow-credentials": "true",
+        "ratelimit-policy": "300;w=60",
+        "ratelimit": "limit=300, remaining=278, reset=57",
+        "content-type": "application/json; charset=utf-8",
+        "content-length": "1324",
+        "etag": "W/\"52c-VEnTJBwBLYZvvU/Rsr0KZDn6tB0\""
+      }
+    }
+    [35mresponseTime[39m: 2
+[06:28:50] [32mINFO[39m: [36mrequest completed[39m
+    [35mreq[39m: {
+      "id": 24,
+      "method": "GET",
+      "url": "/api/v1/status-pages/atlas-labs",
+      "query": {},
+      "params": {},
+      "headers": {
+        "host": "localhost:4000",
+        "connection": "keep-alive",
+        "accept": "*/*",
+        "accept-language": "*",
+        "sec-fetch-mode": "cors",
+        "user-agent": "node",
+        "pragma": "no-cache",
+        "cache-control": "no-cache",
+        "accept-encoding": "gzip, deflate"
+      },
+      "remoteAddress": "::1",
+      "remotePort": 63266
+    }
+    [35mres[39m: {
+      "statusCode": 200,
+      "headers": {
+        "content-security-policy": "default-src 'self';base-uri 'self';font-src 'self' https: data:;form-action 'self';frame-ancestors 'self';img-src 'self' data:;object-src 'none';script-src 'self';script-src-attr 'none';style-src 'self' https: 'unsafe-inline';upgrade-insecure-requests",
+        "cross-origin-opener-policy": "same-origin",
+        "cross-origin-resource-policy": "same-origin",
+        "origin-agent-cluster": "?1",
+        "referrer-policy": "no-referrer",
+        "strict-transport-security": "max-age=31536000; includeSubDomains",
+        "x-content-type-options": "nosniff",
+        "x-dns-prefetch-control": "off",
+        "x-download-options": "noopen",
+        "x-frame-options": "SAMEORIGIN",
+        "x-permitted-cross-domain-policies": "none",
+        "x-xss-protection": "0",
+        "access-control-allow-origin": "http://localhost:3000",
+        "vary": "Origin",
+        "access-control-allow-credentials": "true",
+        "ratelimit-policy": "300;w=60",
+        "ratelimit": "limit=300, remaining=277, reset=57",
+        "content-type": "application/json; charset=utf-8",
+        "content-length": "78999",
+        "etag": "W/\"13497-ub0Z9BPjWbN5WHe2vxJmwu+rQU4\""
+      }
+    }
+    [35mresponseTime[39m: 32
+[06:28:51] [32mINFO[39m: [36mrequest completed[39m
+    [35mreq[39m: {
+      "id": 25,
+      "method": "GET",
+      "url": "/api/v1/auth/me",
+      "query": {},
+      "params": {},
+      "headers": {
+        "host": "localhost:4000",
+        "connection": "keep-alive",
+        "cookie": "sp_at=eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJzdWIiOiI2YjFlM2FkOWRkMmMxNjA1YzYzYTZhYzkiLCJ3aWQiOiI2YjFlM2FkOWRkMmMxNjA1YzYzYTZhY2EiLCJyb2xlIjoib3duZXIiLCJ0eXAiOiJhY2Nlc3MiLCJpYXQiOjE3OTcxNDMzMjcsImV4cCI6MTc5NzE0NDIyN30.d5pDjxwIcJNWJ2qwj_JCzZh2qYJij65mKmVKas10HkA",
+        "accept": "*/*",
+        "accept-language": "*",
+        "sec-fetch-mode": "cors",
+        "user-agent": "node",
+        "pragma": "no-cache",
+        "cache-control": "no-cache",
+        "accept-encoding": "gzip, deflate"
+      },
+      "remoteAddress": "::1",
+      "remotePort": 63266
+    }
+    [35mres[39m: {
+      "statusCode": 200,
+      "headers": {
+        "content-security-policy": "default-src 'self';base-uri 'self';font-src 'self' https: data:;form-action 'self';frame-ancestors 'self';img-src 'self' data:;object-src 'none';script-src 'self';script-src-attr 'none';style-src 'self' https: 'unsafe-inline';upgrade-insecure-requests",
+        "cross-origin-opener-policy": "same-origin",
+        "cross-origin-resource-policy": "same-origin",
+        "origin-agent-cluster": "?1",
+        "referrer-policy": "no-referrer",
+        "strict-transport-security": "max-age=31536000; includeSubDomains",
+        "x-content-type-options": "nosniff",
+        "x-dns-prefetch-control": "off",
+        "x-download-options": "noopen",
+        "x-frame-options": "SAMEORIGIN",
+        "x-permitted-cross-domain-policies": "none",
+        "x-xss-protection": "0",
+        "access-control-allow-origin": "http://localhost:3000",
+        "vary": "Origin",
+        "access-control-allow-credentials": "true",
+        "ratelimit-policy": "30;w=900",
+        "ratelimit": "limit=30, remaining=24, reset=896",
+        "content-type": "application/json; charset=utf-8",
+        "content-length": "933",
+        "etag": "W/\"3a5-BSivWmdvdVou1Prx5cEOyKf5oDo\""
+      }
+    }
+    [35mresponseTime[39m: 7
+[06:28:51] [32mINFO[39m: [36mrequest completed[39m
+    [35mreq[39m: {
+      "id": 26,
+      "method": "GET",
+      "url": "/api/v1/notifications",
+      "query": {},
+      "params": {},
+      "headers": {
+        "host": "localhost:4000",
+        "connection": "keep-alive",
+        "cookie": "sp_at=eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJzdWIiOiI2YjFlM2FkOWRkMmMxNjA1YzYzYTZhYzkiLCJ3aWQiOiI2YjFlM2FkOWRkMmMxNjA1YzYzYTZhY2EiLCJyb2xlIjoib3duZXIiLCJ0eXAiOiJhY2Nlc3MiLCJpYXQiOjE3OTcxNDMzMjcsImV4cCI6MTc5NzE0NDIyN30.d5pDjxwIcJNWJ2qwj_JCzZh2qYJij65mKmVKas10HkA",
+        "accept": "*/*",
+        "accept-language": "*",
+        "sec-fetch-mode": "cors",
+        "user-agent": "node",
+        "pragma": "no-cache",
+        "cache-control": "no-cache",
+        "accept-encoding": "gzip, deflate"
+      },
+      "remoteAddress": "::1",
+      "remotePort": 63267
+    }
+    [35mres[39m: {
+      "statusCode": 200,
+      "headers": {
+        "content-security-policy": "default-src 'self';base-uri 'self';font-src 'self' https: data:;form-action 'self';frame-ancestors 'self';img-src 'self' data:;object-src 'none';script-src 'self';script-src-attr 'none';style-src 'self' https: 'unsafe-inline';upgrade-insecure-requests",
+        "cross-origin-opener-policy": "same-origin",
+        "cross-origin-resource-policy": "same-origin",
+        "origin-agent-cluster": "?1",
+        "referrer-policy": "no-referrer",
+        "strict-transport-security": "max-age=31536000; includeSubDomains",
+        "x-content-type-options": "nosniff",
+        "x-dns-prefetch-control": "off",
+        "x-download-options": "noopen",
+        "x-frame-options": "SAMEORIGIN",
+        "x-permitted-cross-domain-policies": "none",
+        "x-xss-protection": "0",
+        "access-control-allow-origin": "http://localhost:3000",
+        "vary": "Origin",
+        "access-control-allow-credentials": "true",
+        "ratelimit-policy": "300;w=60",
+        "ratelimit": "limit=300, remaining=275, reset=56",
+        "content-type": "application/json; charset=utf-8",
+        "content-length": "1324",
+        "etag": "W/\"52c-VEnTJBwBLYZvvU/Rsr0KZDn6tB0\""
+      }
+    }
+    [35mresponseTime[39m: 3

@@ -5,6 +5,7 @@
   "type": "module",
   "scripts": {
     "dev": "tsx watch src/index.ts",
+    "dev:db": "node scripts/dev-db.mjs",
     "worker": "tsx watch src/workers/checker.ts",
     "build": "tsup src/index.ts src/workers/checker.ts --format esm --out-dir dist --clean",
     "start": "node dist/index.js",

@@ -22,6 +22,23 @@ The API boots even when MongoDB is unavailable and reports `"status": "degraded"
 
 ## Database
 
+### Option A — no Docker, no MongoDB install
+
+```powershell
+npm run dev:db
+```
+
+This starts an in-memory MongoDB on `127.0.0.1:27017` using the Node-managed `mongodb-memory-server` binary. Keep the terminal open, then run:
+
+```powershell
+npm run seed
+npm run dev
+```
+
+Data is ephemeral; re-run `npm run seed` after restarting `dev:db`.
+
+### Option B — local MongoDB / Atlas
+
 Use a local MongoDB or a free MongoDB Atlas cluster:
 
 ```bash
