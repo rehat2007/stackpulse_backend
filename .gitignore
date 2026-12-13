@@ -5,3 +5,6 @@ dist
 npm-debug.log*
 *.tsbuildinfo
 .DS_Store
+
+*.log
+*.pid
