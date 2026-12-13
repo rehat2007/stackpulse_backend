@@ -1,4 +1,4 @@
-# StackPulse ÃƒÂ¢Ã¢â€šÂ¬Ã¢â‚¬Â Backend
+# StackPulse — Backend
 
 Express 5 + TypeScript + MongoDB (Mongoose) + Stripe + BullMQ/Redis.
 
@@ -16,7 +16,7 @@ copy .env.example .env
 npm run dev
 ```
 
-API: <http://localhost:4000> Ãƒâ€šÃ‚Â· health: <http://localhost:4000/health>
+API: <http://localhost:4000> · health: <http://localhost:4000/health>
 
 The API boots even when MongoDB is unavailable and reports `"status": "degraded"`. That lets you start the frontend immediately; database-backed routes return `503 DB_UNAVAILABLE` until `MONGODB_URI` is reachable.
 
@@ -90,7 +90,7 @@ Set `REDIS_URL=redis://127.0.0.1:6379`. The worker scans every 15 seconds and us
 | `POST` | `/api/v1/billing/portal` | Stripe Customer Portal URL |
 | `POST` | `/api/v1/billing/webhook` | Stripe webhook (raw body) |
 
-All protected routes read the workspace from the session ÃƒÂ¢Ã¢â€šÂ¬Ã¢â‚¬Â never from the request body.
+All protected routes read the workspace from the session — never from the request body.
 
 ## Stripe
 
@@ -144,6 +144,7 @@ npm run seed       # seed demo data (requires Mongo)
 This repository is intentionally separate from the web app so the API and worker can deploy and scale independently.
 
 - Default branch: `main`
+- Repository: `stackpulse_backend`
 - Package name: `stackpulse-backend`
 - Remote: `https://github.com/rehat2007/stackpulse_backend.git`
 - CI: `.github/workflows/ci.yml`
@@ -152,8 +153,8 @@ This repository is intentionally separate from the web app so the API and worker
 
 ### Push
 
+The repository is committed and connected to `origin`.
+
 ```powershell
-git add .
-git commit -m "docs: document standalone StackPulse backend repository"
 git push origin main
 ```
