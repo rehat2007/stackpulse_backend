@@ -1,7 +1,9 @@
 import type { RequestHandler } from "express";
 import jwt from "jsonwebtoken";
 import { env } from "../env.js";
+import { hashApiKey } from "../lib/api-key.js";
 import { ApiError } from "../lib/api-error.js";
+import { ApiKey } from "../models/index.js";
 
 export type Role = "owner" | "admin" | "engineer" | "viewer";
 
@@ -25,6 +27,31 @@ declare global {
 }
 
 export const requireAuth: RequestHandler = (req, _res, next) => {
+  const rawApiKey = req.headers["x-api-key"];
+
+  if (typeof rawApiKey === "string" && rawApiKey.startsWith("sp_live_")) {
+    void ApiKey.findOne({
+      keyHash: hashApiKey(rawApiKey),
+      revokedAt: null
+    })
+      .then((key) => {
+        if (!key || !key.createdBy) {
+          next(new ApiError(401, "INVALID_API_KEY", "API key is invalid or revoked"));
+          return;
+        }
+        req.auth = {
+          userId: String(key.createdBy),
+          workspaceId: String(key.workspaceId),
+          role: key.scopes.includes("write") ? "engineer" : "viewer"
+        };
+        key.lastUsedAt = new Date();
+        void key.save();
+        next();
+      })
+      .catch(next);
+    return;
+  }
+
   const bearer = req.headers.authorization?.replace(/^Bearer /i, "");
   const token = req.cookies?.sp_at ?? bearer;
 
