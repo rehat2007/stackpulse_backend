@@ -4,6 +4,7 @@ import { z } from "zod";
 import { ApiError } from "../lib/api-error.js";
 import { requireDB } from "../middleware/error.js";
 import {
+  DailyStat,
   Incident,
   Monitor,
   Project,
@@ -26,20 +27,44 @@ statusRouter.get("/:slug", async (req, res) => {
   }).lean();
   if (!page) throw new ApiError(404, "STATUS_PAGE_NOT_FOUND", "Status page not found");
 
-  const [workspace, projects, monitors, incidents] = await Promise.all([
-    Workspace.findById(page.workspaceId).lean(),
-    Project.find({ workspaceId: page.workspaceId }).sort({ createdAt: 1 }).lean(),
-    Monitor.find({ workspaceId: page.workspaceId })
-      .select("name url projectId status uptime30d avgMs intervalSec")
-      .lean(),
-    Incident.find({
-      workspaceId: page.workspaceId,
-      visibility: "public"
-    })
-      .sort({ startedAt: -1 })
-      .limit(20)
-      .lean()
-  ]);
+  const [workspace, projects, monitors, incidents, dailyStats] =
+    await Promise.all([
+      Workspace.findById(page.workspaceId).lean(),
+      Project.find({ workspaceId: page.workspaceId })
+        .sort({ createdAt: 1 })
+        .lean(),
+      Monitor.find({ workspaceId: page.workspaceId })
+        .select("name url projectId status uptime30d avgMs intervalSec")
+        .lean(),
+      Incident.find({
+        workspaceId: page.workspaceId,
+        visibility: "public"
+      })
+        .sort({ startedAt: -1 })
+        .limit(20)
+        .lean(),
+      DailyStat.find({
+        workspaceId: page.workspaceId,
+        day: { $gte: new Date(Date.now() - 90 * 86_400_000) }
+      })
+        .sort({ day: 1 })
+        .lean()
+    ]);
+
+  const daysByMonitor = new Map<
+    string,
+    Array<{ at: string; uptime: number; status: string }>
+  >();
+  for (const row of dailyStats) {
+    const key = String(row.monitorId);
+    const list = daysByMonitor.get(key) ?? [];
+    list.push({
+      at: new Date(row.day).toISOString(),
+      uptime: row.uptimePct ?? 100,
+      status: row.status ?? "up"
+    });
+    daysByMonitor.set(key, list);
+  }
 
   const active = monitors.filter((monitor) => monitor.status !== "paused");
   const uptime =
@@ -66,7 +91,8 @@ statusRouter.get("/:slug", async (req, res) => {
             url: monitor.url,
             status: monitor.status,
             uptime: monitor.uptime30d,
-            avgMs: monitor.avgMs
+            avgMs: monitor.avgMs,
+            days: daysByMonitor.get(String(monitor._id)) ?? []
           }))
       })),
       incidents: {

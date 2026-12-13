@@ -72,7 +72,54 @@ monitorRouter.get("/", async (req, res) => {
     .sort({ status: 1, name: 1 })
     .lean();
 
-  res.json({ data: monitors });
+  const monitorIds = monitors.map((monitor) => monitor._id);
+  const since = new Date(Date.now() - 45 * 86_400_000);
+
+  const [dailyStats, recentChecks] = await Promise.all([
+    DailyStat.find({
+      workspaceId,
+      monitorId: { $in: monitorIds },
+      day: { $gte: since }
+    })
+      .sort({ day: 1 })
+      .lean(),
+    Check.find({
+      workspaceId,
+      monitorId: { $in: monitorIds }
+    })
+      .sort({ checkedAt: -1 })
+      .limit(Math.max(1, monitorIds.length) * 12)
+      .lean()
+  ]);
+
+  const daysByMonitor = new Map<string, Array<{ at: string; uptime: number; status: string }>>();
+  for (const row of dailyStats) {
+    const key = String(row.monitorId);
+    const list = daysByMonitor.get(key) ?? [];
+    list.push({
+      at: new Date(row.day).toISOString(),
+      uptime: row.uptimePct ?? 100,
+      status: row.status ?? "up"
+    });
+    daysByMonitor.set(key, list);
+  }
+
+  const sparkByMonitor = new Map<string, number[]>();
+  for (const check of recentChecks) {
+    const key = String(check.monitorId);
+    const list = sparkByMonitor.get(key) ?? [];
+    if (list.length < 12) list.push(check.latencyMs ?? 0);
+    sparkByMonitor.set(key, list);
+  }
+
+  res.json({
+    data: monitors.map((monitor) => ({
+      ...monitor,
+      id: String(monitor._id),
+      days: (daysByMonitor.get(String(monitor._id)) ?? []).slice(-45),
+      spark: (sparkByMonitor.get(String(monitor._id)) ?? []).reverse()
+    }))
+  });
 });
 
 monitorRouter.post(

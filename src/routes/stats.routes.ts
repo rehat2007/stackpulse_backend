@@ -1,4 +1,5 @@
 import { Router } from "express";
+import { Types } from "mongoose";
 import { requireAuth } from "../middleware/auth.js";
 import { requireDB } from "../middleware/error.js";
 import {
@@ -11,6 +12,45 @@ import {
 
 export const statsRouter = Router();
 statsRouter.use(requireDB, requireAuth);
+
+const RANGE_SPECS = {
+  "24h": { hours: 24, unit: "minute" as const, binSize: 30 },
+  "7d": { hours: 168, unit: "hour" as const, binSize: 3 },
+  "30d": { hours: 720, unit: "hour" as const, binSize: 12 }
+};
+
+statsRouter.get("/series", async (req, res) => {
+  const range = ["24h", "7d", "30d"].includes(String(req.query.range))
+    ? (String(req.query.range) as keyof typeof RANGE_SPECS)
+    : "24h";
+  const spec = RANGE_SPECS[range];
+  const since = new Date(Date.now() - spec.hours * 3_600_000);
+
+  const points = await Check.aggregate([
+    {
+      $match: {
+        workspaceId: new Types.ObjectId(req.auth!.workspaceId),
+        checkedAt: { $gte: since }
+      }
+    },
+    {
+      $group: {
+        _id: {
+          $dateTrunc: {
+            date: "$checkedAt",
+            unit: spec.unit,
+            binSize: spec.binSize
+          }
+        },
+        v: { $avg: "$latencyMs" }
+      }
+    },
+    { $sort: { _id: 1 } },
+    { $project: { _id: 0, t: "$_id", v: { $round: ["$v", 0] } } }
+  ]);
+
+  res.json({ data: points });
+});
 
 statsRouter.get("/", async (req, res) => {
   const workspaceId = req.auth!.workspaceId;
