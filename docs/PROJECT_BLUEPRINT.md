@@ -1495,11 +1495,11 @@ Each folder is its own repository with its own `.gitignore`; there is no parent 
 ### 0.3 Install dependencies
 
 ```powershell
-cd C:\web_dev\stackpulse_frontend
+cd C:\web_dev\stackpulse\stackpulse_frontend
 npm install
 copy .env.local.example .env.local
 
-cd C:\web_dev\stackpulse_backend
+cd C:\web_dev\stackpulse\stackpulse_backend
 npm install
 copy .env.example .env
 ```
@@ -1507,7 +1507,7 @@ copy .env.example .env
 ### 0.4 Run the frontend (mock mode, no backend needed)
 
 ```powershell
-cd C:\web_dev\stackpulse_frontend
+cd C:\web_dev\stackpulse\stackpulse_frontend
 npm run dev
 ```
 
@@ -1518,7 +1518,7 @@ Try: `/`, `/login`, `/app`, `/app/projects`, `/app/monitors`, `/app/incidents`, 
 ### 0.5 Run the API
 
 ```powershell
-cd C:\web_dev\stackpulse_backend
+cd C:\web_dev\stackpulse\stackpulse_backend
 npm run dev
 ```
 
@@ -1534,14 +1534,14 @@ cd C:\web_dev
 docker compose -f stackpulse_backend/infra/docker-compose.yml up -d
 ```
 
-Then set `MONGODB_URI=mongodb://127.0.0.1:27017/stackpulse` and `REDIS_URL=redis://127.0.0.1:6379` in `C:\web_dev\stackpulse_backend\.env`, and restart `npm run dev`. On a machine without Docker, create a free MongoDB Atlas cluster and paste its connection string.
+Then set `MONGODB_URI=mongodb://127.0.0.1:27017/stackpulse` and `REDIS_URL=redis://127.0.0.1:6379` in `C:\web_dev\stackpulse\stackpulse_backend\.env`, and restart `npm run dev`. On a machine without Docker, create a free MongoDB Atlas cluster and paste its connection string.
 
 ### 0.6 Seed the demo workspace
 
 Once Mongo is connected:
 
 ```powershell
-cd C:\web_dev\stackpulse_backend
+cd C:\web_dev\stackpulse\stackpulse_backend
 npm run seed
 ```
 
@@ -1554,7 +1554,7 @@ Demo login: **alex@atlas.dev** / **stackpulse-demo**.
 With Redis available:
 
 ```powershell
-cd C:\web_dev\stackpulse_backend
+cd C:\web_dev\stackpulse\stackpulse_backend
 npm run worker
 ```
 
@@ -1562,7 +1562,7 @@ The worker scans every 15 seconds, probes due monitors from three regions, write
 
 ### 0.8 Connect the frontend to the API
 
-In `C:\web_dev\stackpulse_frontend\.env.local`:
+In `C:\web_dev\stackpulse\stackpulse_frontend\.env.local`:
 
 ```bash
 NEXT_PUBLIC_API_URL=http://localhost:4000/api/v1
@@ -1574,11 +1574,11 @@ Restart the frontend. Replace the mock imports in pages with `apiFetch` calls (o
 ### 0.9 Verify
 
 ```powershell
-cd C:\web_dev\stackpulse_frontend
+cd C:\web_dev\stackpulse\stackpulse_frontend
 npm run typecheck
 npm run build
 
-cd C:\web_dev\stackpulse_backend
+cd C:\web_dev\stackpulse\stackpulse_backend
 npm run typecheck
 npm run build
 ```
@@ -2796,14 +2796,14 @@ Two independent repositories, two terminals.
 
 ```powershell
 # ---------- 1. Frontend (works immediately, mock data) ----------
-cd C:\web_dev\stackpulse_frontend
+cd C:\web_dev\stackpulse\stackpulse_frontend
 npm install
 copy .env.local.example .env.local
 npm run dev
 # → http://localhost:3000
 
 # ---------- 2. Backend (second terminal) ----------
-cd C:\web_dev\stackpulse_backend
+cd C:\web_dev\stackpulse\stackpulse_backend
 npm install
 copy .env.example .env
 npm run dev
@@ -2815,7 +2815,7 @@ cd C:\web_dev
 docker compose -f stackpulse_backend/infra/docker-compose.yml up -d
 
 # ---------- 4. Optional: seed + probe worker ----------
-cd C:\web_dev\stackpulse_backend
+cd C:\web_dev\stackpulse\stackpulse_backend
 npm run seed
 npm run worker
 
