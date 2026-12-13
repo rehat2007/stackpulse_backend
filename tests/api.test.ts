@@ -86,7 +86,7 @@ suite("StackPulse API", () => {
       });
 
     expect(response.status).toBe(201);
-    monitorId = response.body.data.id;
+    monitorId = String(response.body.data.id ?? response.body.data._id);
     expect(response.body.data.workspaceId).toBeTruthy();
   });
 
