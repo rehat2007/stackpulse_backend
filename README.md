@@ -89,6 +89,18 @@ Set `REDIS_URL=redis://127.0.0.1:6379`. The worker scans every 15 seconds and us
 | `POST` | `/api/v1/billing/checkout` | Stripe Checkout URL |
 | `POST` | `/api/v1/billing/portal` | Stripe Customer Portal URL |
 | `POST` | `/api/v1/billing/webhook` | Stripe webhook (raw body) |
+| `GET` | `/api/v1/team` | Members, pending invites, seat usage |
+| `POST` | `/api/v1/team/invites` | Invite by email + role |
+| `POST` | `/api/v1/team/invites/:id/resend` | Rotate and resend invite |
+| `DELETE` | `/api/v1/team/invites/:id` | Revoke invite |
+| `PATCH` | `/api/v1/team/members/:userId` | Change member role |
+| `DELETE` | `/api/v1/team/members/:userId` | Remove member |
+| `POST` | `/api/v1/team/accept` | Accept invite token, rotate session |
+| `GET/POST` | `/api/v1/api-keys` | List/create scoped API keys |
+| `DELETE` | `/api/v1/api-keys/:id` | Revoke API key |
+| `GET` | `/api/v1/settings` | Workspace notification settings |
+| `PATCH` | `/api/v1/settings/notifications` | Update alert preferences |
+| `GET` | `/api/v1/stats/series?range=24h` | Workspace response-time buckets |
 
 All protected routes read the workspace from the session — never from the request body.
 
@@ -107,7 +119,24 @@ Checkout returns a URL for the frontend to redirect to. Webhooks update the work
 
 ## Email
 
-Set `RESEND_API_KEY` and `EMAIL_FROM` to send down/recovery alerts to the workspace owner. Without it, alerts are logged and in-app notifications still work.
+Set `RESEND_API_KEY` and `EMAIL_FROM` to send down/recovery alerts and team invitations. Without it, alerts and invites are logged in the API and the invite accept URL is returned in development.
+
+## Team and API keys
+
+- Invites are hashed (SHA-256), expire after seven days and are single-use.
+- Roles are `owner`, `admin`, `engineer` and `viewer`; the owner cannot be changed or removed.
+- The invite link is `${WEB_ORIGIN}/join/:token`; the frontend handles login, acceptance and session rotation.
+- API keys are generated once, stored hashed and scoped to `read` or `write`. They are intended for script/integration access; the management UI is in Settings → API keys.
+
+## Tests
+
+```powershell
+npm test
+```
+
+- `tests/probe.test.ts` covers HTTP probing, status-code handling and timeout classification.
+- `tests/api.test.ts` boots the real Express app against `mongodb-memory-server` and covers registration, cookies, projects, monitor plan limits, stats, serialized history and notifications.
+- The integration suite is skipped on Windows when the MongoDB binary requires the VC++ runtime; it runs on Linux CI.
 
 ## Structure
 
@@ -134,6 +163,7 @@ Dockerfile
 npm run dev        # API with tsx watch
 npm run worker     # BullMQ checker
 npm run typecheck  # tsc --noEmit
+npm test           # unit + HTTP integration tests
 npm run build      # tsup bundle
 npm start          # run dist/index.js
 npm run seed       # seed demo data (requires Mongo)
@@ -150,6 +180,7 @@ This repository is intentionally separate from the web app so the API and worker
 - CI: `.github/workflows/ci.yml`
 - Shared build blueprint: `docs/PROJECT_BLUEPRINT.md`
 - Keep the plan/entitlement config in sync with `stackpulse_frontend/src/lib/plans.ts`.
+- Deployment: `docs/DEPLOYMENT.md` and `render.yaml` (API + worker).
 
 ### Push
 
